@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oral Speech Practice III · Listening midterm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap">
+<style>
+/* Writing Gym notebook look. Works offline: if the web fonts do not load, system fonts are used. */
+:root{
+  color-scheme: light;
+  --desk:#e9e6dc; --paper:#fdfcf5; --grid:#dde8f1; --margin:#ec9f9f;
+  --ink:#22336b; --pencil:#3c3d45; --soft:#6f7282; --red:#c9302c; --green:#1f7a3f;
+  --hl:#fff17a; --pink:#ffd0dc; --mint:#cdeed6; --sky:#d6eaff; --line:#a9bfd2;
+  --hand:"Patrick Hand","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --note:"Caveat","Segoe Print","Bradley Hand","Patrick Hand","Segoe UI",system-ui,sans-serif;
+  --wob:255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--pencil);font-family:var(--hand);font-size:19px;line-height:1.5;padding:0 12px 40px}
+button,input,textarea,select{font:inherit}
+.bar{position:sticky;top:0;z-index:20;margin:0 -12px 18px;background:rgba(34,51,107,.96);color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:16px}
+.bar b{font-weight:700}
+.bar .sp{flex:1}
+.bar a{color:#fff}
+.book{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.sheet{position:relative;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;padding:34px 30px 40px 78px;box-shadow:0 1px 0 #d8d3c4,0 10px 24px rgba(60,50,30,.12);
+  display:flex;flex-direction:column;gap:22px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:56px;border-left:2px solid var(--margin)}
+h1,h2,h3{font-family:var(--note);color:var(--ink);margin:0;line-height:1.1;font-weight:700}
+h1{font-size:clamp(40px,8vw,68px)}
+h2{font-size:34px}
+h3{font-size:26px}
+p{margin:0}
+.series{font-family:var(--note);font-size:24px;color:var(--soft)}
+.sub{font-size:22px}
+.small{font-size:16px;color:var(--soft)}
+.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 2px}
+.red{color:var(--red)} .ok{color:var(--green)}
+.box{background:#fffef9;border:2.5px solid var(--pencil);border-radius:var(--wob);padding:14px 18px}
+.sky{background:var(--sky)} .mint{background:var(--mint)} .pinkbg{background:var(--pink)}
+.sticky{background:#fff6a8;padding:14px 18px 16px;box-shadow:2px 4px 8px rgba(60,50,20,.15);transform:rotate(-.8deg)}
+.sticky.pink{background:var(--pink);transform:rotate(.8deg)}
+.sticky.mint{background:var(--mint)}
+.sticky h3{font-size:25px;margin-bottom:6px}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.num{flex:none;width:44px;height:44px;display:grid;place-items:center;font-family:var(--note);font-weight:700;font-size:28px;color:var(--paper);background:var(--ink);border-radius:58% 42% 55% 45% / 45% 55% 45% 55%}
+.exhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.time{font-size:15px;color:var(--soft);border:1.5px dashed var(--soft);border-radius:20px;padding:0 10px}
+.pts{font-size:15px;color:var(--ink);border:1.5px solid var(--ink);border-radius:20px;padding:0 10px}
+table{border-collapse:collapse;width:100%;font-size:17px;background:#fffef9}
+th,td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--sky);color:var(--ink)}
+ol,ul{margin:0;padding-left:26px}
+li{margin:3px 0}
+.src{border-left:6px solid var(--ink);background:#fffef9;padding:10px 14px}
+.src .q{font-size:20px;color:var(--ink)}
+.src .ref{font-size:15px;color:var(--soft);margin-top:6px}
+.tag{display:inline-block;font-size:14px;border-radius:12px;padding:0 9px;margin-left:6px;vertical-align:middle}
+.tag.real{background:var(--mint);color:#145a2c}
+.tag.course{background:var(--pink);color:#7a2236}
+.bad{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+/* glossary: tap a word to see Uzbek */
+.g{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--ink);cursor:pointer}
+.g:focus-visible{outline:2px solid var(--ink)}
+.gl{display:block;margin:6px 0 2px;padding:8px 12px;background:#fff;border:2px solid var(--ink);border-radius:10px;font-size:17px;color:var(--ink)}
+.gl::before{content:"UZ  ";font-weight:700;color:var(--red)}
+/* start box */
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fields label{display:flex;flex-direction:column;font-size:17px;color:var(--soft)}
+.fields input,.fields select{border:0;border-bottom:2px dotted var(--soft);background:transparent;font-family:var(--note);font-size:28px;color:var(--ink);padding:2px 4px;outline:none}
+.fields input:focus,.fields select:focus{border-bottom-color:var(--ink)}
+.btn{display:inline-block;border:2.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:var(--wob);padding:8px 20px;cursor:pointer;font-size:19px}
+.btn.ghost{background:#fffef9;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* items */
+.item{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item .qq{font-size:19px}
+.item .qq .lab{font-family:var(--note);font-size:24px;color:var(--ink);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.col{flex-direction:column}
+.opt{text-align:left;border:2px solid var(--line);background:#fffef9;color:var(--pencil);border-radius:14px;padding:6px 12px;cursor:pointer;font-size:18px;line-height:1.35}
+.opt:hover{border-color:var(--ink)}
+.opt.on{border-color:var(--ink);background:var(--hl);color:var(--ink)}
+.opt[disabled]{cursor:default}
+.mark{font-family:var(--note);font-size:26px;font-weight:700}
+.res{font-size:17px}
+.order{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:st}
+.order li{counter-increment:st;display:flex;gap:10px;align-items:center;background:#fffef9;border:2px solid var(--line);border-radius:14px;padding:6px 10px}
+.order li::before{content:counter(st);font-family:var(--note);font-size:26px;color:var(--ink);min-width:22px}
+.order li span{flex:1}
+.order button{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;width:38px;height:34px;cursor:pointer;font-size:18px}
+.order li.okk{border-color:var(--green)} .order li.nok{border-color:var(--red)}
+input.fld,select.fld{width:100%;border:2px solid var(--line);border-radius:12px;background:#fffef9;padding:8px 10px;font-family:var(--hand);font-size:19px;color:var(--ink)}
+input.fld:focus,select.fld:focus{outline:none;border-color:var(--ink)}
+.explorer{display:flex;flex-direction:column;gap:10px;background:#fffef9;border:2px solid var(--line);border-radius:14px;padding:12px}
+.explorer .ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:17px}
+.explorer svg{width:100%;height:auto;background:#fff;border-radius:8px}
+.explorer svg text{font-family:var(--hand);font-size:13px;fill:var(--pencil)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:4px}
+.mapbox svg{width:100%;height:auto;background:#eaf4fb;border:2px solid var(--line);border-radius:10px}
+.mapbox svg text{font-family:var(--hand)}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;background:#fffef9;padding:10px;font-family:var(--hand);font-size:19px;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--ink)}
+.checks{display:flex;flex-direction:column;gap:4px;font-size:17px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.checks .c-ok::before{content:"✓ ";color:var(--green);font-weight:700}
+.checks .c-no::before{content:"✗ ";color:var(--red);font-weight:700}
+.checks .c-info::before{content:"• ";color:var(--soft)}
+.copied{background:var(--pink)}
+.partres{font-family:var(--note);font-size:28px;color:var(--ink)}
+.locked .opt,.locked .order button{pointer-events:none}
+.why{font-size:16px;color:var(--soft);background:#fff;border-left:4px solid var(--line);padding:4px 10px}
+.hidden{display:none!important}
+.toc a{color:var(--ink)}
+.warn{color:var(--red);font-size:17px}
+@media (max-width:600px){
+  body{font-size:18px;padding:0 6px 30px}
+  .bar{margin:0 -6px 14px}
+  .sheet{padding:26px 14px 30px 30px}
+  .sheet::before{left:18px}
+  h2{font-size:30px}
+}
+@media print{.bar,.btn,.btnrow{display:none!important} body{background:#fff} .sheet{box-shadow:none;break-inside:avoid-page}}
+</style>
+
+<style>
+.clock{font-family:var(--note);font-size:30px;font-weight:700;color:#fff;letter-spacing:1px}
+.clock.low{color:#ffb3b3}
+.alert{background:var(--pink);border:2px solid var(--red);border-radius:12px;padding:8px 12px;font-size:17px}
+.instr{font-style:italic;color:#333}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.qrow:last-child{border-bottom:0}
+.qrow .qn{font-family:var(--note);font-size:26px;color:var(--ink);min-width:36px;font-weight:700}
+.qrow .qt{flex:1 1 320px;font-size:19px}
+.qrow .qq{display:block;font-weight:700;margin-top:2px}
+.qrow select.fld{width:auto;min-width:110px}
+.qrow input.fld{width:auto;min-width:170px;max-width:100%;display:inline-block;margin:2px 6px}
+.mcq .opts{width:100%;padding-left:48px}
+.alist{list-style:none;padding-left:0;margin:6px 0 10px}
+.alist li{margin:3px 0} .alist b{display:inline-block;min-width:30px}
+.locked select,.locked input{pointer-events:none;background:#f1efe6}
+.copy{font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+@media (max-width:600px){.mcq .opts{padding-left:0}.sheet{padding-left:22px}}
+</style>
+</head>
+<body>
+<div class="bar"><b>Listening · Midterm</b><span id="barwho"></span><span class="sp"></span><span>Time left:</span><span class="clock" id="clock">50:00</span><span id="saved" class="small" style="color:#cfd8ff"></span></div>
+<main class="book">
+
+<section class="sheet" id="start">
+  <p class="series">Ogʻzaki nutq amaliyoti III · Oraliq nazorat · 2-kurs, 3-semestr</p>
+  <h1>Midterm test: Listening</h1>
+  <p class="sub">B2 First Listening · 4 parts · 30 questions · 0.5 points each = 15 points</p>
+  <div class="box sky">Your teacher plays the recording in class. <b>You will hear each piece twice.</b> Answer on this page while you listen. All four parts are on one page: you can read the questions before each part starts.</div>
+  <div class="side">
+    <div class="sticky"><h3>Rules</h3><ul>
+      <li>Press <b>Start</b> only when your teacher tells you.</li>
+      <li>No notes, no internet, no other apps.</li>
+      <li>Leaving this page is recorded.</li>
+      <li>You submit <b>once</b>. After 50 minutes your answers are submitted automatically.</li>
+    </ul></div>
+    <div class="sticky pink"><h3>Qisqacha</h3><p style="font-size:17px">Ismingizni yozing va guruhingizni tanlang. Oʻqituvchi aytganda Start tugmasini bosing. Audio ikki marta eshittiriladi, javoblarni shu sahifada belgilang. Sahifadan chiqib ketish qayd etiladi. 50 daqiqa tugaganda ish oʻzi topshiriladi.</p></div>
+  </div>
+  <div class="fields">
+    <label>Full name (F.I.Sh.) <input id="f-name" autocomplete="off" placeholder="Surname Name"></label>
+    <label>Group <select id="f-group"><option value="">Choose your group</option><option value="201">201</option><option value="202">202</option><option value="203">203</option></select></label>
+  </div>
+  <p id="startmsg" class="warn">Write your name, choose your group, then press Start.</p>
+  <div class="btnrow"><button class="btn" id="b-start" disabled>Start</button></div>
+  <p class="copy">Copyright © Cambridge University Press &amp; Assessment 2022 · B2 First Listening, Sample Test 1 (D251/03)</p>
+</section>
+
+<section class="sheet hidden" id="test">
+  <div id="leavemsg" class="alert hidden"></div>
+  <h2>Part 1 <span class="small">(Questions 1–8)</span></h2>
+  <p class="instr" id="i1"></p>
+  <div id="q1"></div>
+  <h2>Part 2 <span class="small">(Questions 9–18)</span></h2>
+  <p class="instr" id="i2"></p>
+  <h3 id="t2" style="text-align:center"></h3>
+  <div id="q2"></div>
+  <h2>Part 3 <span class="small">(Questions 19–23)</span></h2>
+  <p class="instr" id="i3"></p>
+  <ul class="alist" id="l3"></ul>
+  <div id="q3"></div>
+  <h2>Part 4 <span class="small">(Questions 24–30)</span></h2>
+  <p class="instr" id="i4"></p>
+  <div id="q4"></div>
+  <div class="btnrow">
+    <button class="btn" id="b-finish" disabled>Submit my answers</button>
+    <button class="btn ghost hidden" id="b-again">Download my result file again</button>
+    <button class="btn ghost hidden" id="b-send">Send to my teacher again</button>
+  </div>
+  <p id="finmsg" class="small"></p>
+  <p class="copy">Copyright © Cambridge University Press &amp; Assessment 2022</p>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var TASK = {"id":"onamid","version":1,"fileId":"ONA-Listening-Midterm","title":"Midterm: Listening (30 questions × 0.5 = 15)","course":"Ogʻzaki nutq amaliyoti III (ONA11-422) · 2nd year, 3rd semester"};
+var RESULTS_URL = "https://script.google.com/macros/s/AKfycbz8-CfSApe8SxMqwyQqxZnseCL4OqWQL6dRASzXfNVRSq7j90XCD9x2EfjQ5sNXAvw9KQ/exec";
+var RESULTS_TOKEN = "rw2026";
+var MINUTES = 50, N = 30;
+var Q = {"p1": {"instr": "You will hear people talking in eight different situations. For questions 1 – 8, choose the best answer (A, B or C).", "items": [["You hear a message on a telephone answering machine.", "Why is the speaker calling?", ["to confirm some arrangements", "to issue an invitation", "to persuade someone to do something"]], ["You hear two people talking about a water-sports centre.", "The man says the centre should", ["pay more attention to safety.", "offer activities for small children.", "provide all the equipment needed."]], ["You hear a professional tennis player talking about her career.", "What annoys her most about interviewers?", ["their belief that she leads a glamorous life", "their assumption that she’s motivated by money", "their tendency to disturb her while she’s travelling"]], ["You hear a poet talking about his work.", "What is he doing?", ["giving his reasons for starting to visit schools", "justifying the childlike nature of some of his recent poems", "explaining that his poems appeal to people of different ages"]], ["You hear two people talking about a programme they saw on TV.", "The woman thinks the programme was", ["irritating.", "sad.", "uninformative."]], ["You hear two people talking about an ice-hockey game they’ve just seen.", "How does the girl feel about it?", ["pleased to have had the experience", "relieved that she’d dressed appropriately", "impressed by the performance of the team"]], ["You overhear two friends talking about a restaurant.", "What do they both like about it?", ["the presentation of the food", "the atmosphere of the place", "the originality of the cooking"]], ["You hear a man talking on the radio.", "What type of information is he giving?", ["a travel announcement", "a weather forecast", "an accident report"]]]}, "p2": {"instr": "You will hear a woman called Angela Thomas, who works for a wildlife organisation, talking about the spectacled bear. For questions 9 – 18, complete the sentences with a word or short phrase.", "title": "Spectacled Bears", "items": [["Angela says that it was the", "of the spectacled bear that first interested her."], ["Angela mentions that the bear’s markings can be found on its", "as well as its eyes and cheeks."], ["Angela is pleased by evidence that spectacled bears have been seen in", "areas of Argentina."], ["Angela says the bears usually live in", ", though they can also be found in other places."], ["Spectacled bears behave differently from other types of bear during", ", which Angela finds surprising."], ["Angela is upset that", "are the biggest danger to spectacled bears."], ["Angela says that spectacled bears usually eat", "and tree bark."], ["Bears climb trees and make a", ", which fascinated Angela."], ["When bears eat meat, they much prefer", "although they do eat other creatures."], ["One man has produced an amusing", "about the time he spent studying the bears."]]}, "p3": {"instr": "You will hear five short extracts in which people are talking about their visit to a city. For questions 19 – 23, choose from the list (A – H) what each speaker liked most about the city they visited. Use the letters only once. There are three extra letters which you do not need to use.", "opts": ["the efficiency of the public transport system", "the natural beauty of the scenery", "the variety of goods in the markets", "the style of the architecture", "the well-designed plan of the city", "the helpfulness of the people", "the range of leisure opportunities", "the standard of the accommodation"]}, "p4": {"instr": "You will hear part of a radio interview with a woman called Rachel Reed, who works in a commercial art gallery, a shop which sells works of art. For questions 24 – 30, choose the best answer (A, B or C).", "items": [["What does Rachel say about her job title?", ["It makes her feel more important than she is.", "It gives people the wrong idea about her work.", "It is appropriate for most of the work she does."]], ["What is the most common reason for the gallery not exhibiting an artist’s work?", ["The subject matter is unsuitable.", "It is not of a high enough quality.", "The gallery manager doesn’t like it."]], ["When can phone calls from artists be difficult for Rachel?", ["when their work doesn’t sell", "when they don’t receive payments", "when their work is not accepted"]], ["Why does Rachel include a commentary in the catalogue?", ["It gives background information about the artist.", "It encourages people to buy paintings over the phone.", "It tells people what experts think of the work."]], ["What does Rachel say about administrative work?", ["She is able to leave a lot of it to others.", "She would like to have an assistant to help with it.", "She finds it hard to get it all organised."]], ["What is Rachel’s role in the service the gallery offers to large companies?", ["making initial contacts", "responding to enquiries", "promoting a certain type of art"]], ["What does Rachel find most enjoyable about her job?", ["meeting interesting people", "the fact that it’s unpredictable", "being close to works of art"]]]}};
+var KEY = "FUM0ZnkNcBUPHhAQdw9BUwEoFX1QbCJUaHUPE3UBEhJzFAFNUWJJG3ErbA8XKTAPfncPVUJXV1lNHUIGUnMtYkEtZjZFNyRZEG0eFnZPHUwZQzkVPA9UGXkNCXVLXUJXRVkeUX5HFwpSOQgYMDBfcHsNEERaUw0aGk0fUiNSE01WH3dFJzpMXEMQawFNKAEJUiMCJwQFZggBcgwPQlxTQksCAU5Jan1QFUMbLTZIcHsNEENfV0EBU04CVDRSE01WH3dJOzZfSxJvGg1PNAFHF3MybE1WZhQPfncPehIeFg8rUQ9LFRJSYkFUBncBcnVuEBwSFGxPXwNJdnNcbkM3ZnkNcBUPbw==";
+var RT = "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>%%TITLE%%<\/title>\n<style>\nbody{margin:0;background:#e9e6dc;font-family:\"Segoe UI\",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#2c2d35;font-size:16px;line-height:1.45;padding:14px}\n.wrap{max-width:900px;margin:0 auto;background:#fdfcf5;padding:24px 26px;box-shadow:0 8px 20px rgba(0,0,0,.1)}\nh1{color:#22336b;font-size:26px;margin:0 0 4px} h2{color:#22336b;font-size:20px;margin:22px 0 8px;border-bottom:2px solid #a9bfd2}\n.ver{padding:10px 14px;border-radius:8px;font-weight:700;margin:10px 0}\n.ver.ok{background:#cdeed6;color:#145a2c}.ver.bad{background:#ffd0dc;color:#7a1020}\ntable{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #a9bfd2;padding:5px 7px;text-align:left;vertical-align:top}th{background:#d6eaff}\ntd.y{color:#145a2c;font-weight:700} td.n{color:#c9302c;font-weight:700}\n.txt{white-space:pre-wrap;background:#fff;border:1px solid #a9bfd2;border-radius:6px;padding:10px 12px;font-size:17px;line-height:1.6}\n.prompt{background:#eef6ea;border:1px solid #a9c79a;border-radius:6px;padding:8px 12px;white-space:pre-wrap}\n.small{font-size:13px;color:#6f7282}\n.tbox{border:2px dashed #22336b;padding:10px 14px;margin-top:10px;line-height:2}\n.flag{color:#c9302c;font-weight:700}\n@media print{body{background:#fff;padding:0}.wrap{box-shadow:none}}\n<\/style><\/head><body><div class=\"wrap\" id=\"out\"><p>Loading… (If you see only this line, open the file in Chrome, Edge or Safari.)<\/p><\/div>\n<script id=\"payload\" type=\"text/plain\">%%PAYLOAD%%<\/script>\n<script>\n(function(){\nvar CODE=\"%%CODE%%\",SK=%%SALT%%;\nvar sha256=%%SHA%%;\nfunction utf8(s){if(window.TextEncoder)return new TextEncoder().encode(s);var b=unescape(encodeURIComponent(s)),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}\nfunction b64d(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}\nfunction dec(a){if(window.TextDecoder)return new TextDecoder().decode(a);var s=\"\";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return decodeURIComponent(escape(s));}\nfunction esc(t){return String(t==null?\"\":t).replace(/&/g,\"&amp;\").replace(/<\/g,\"&lt;\").replace(/>/g,\"&gt;\");}\nvar raw=document.getElementById(\"payload\").textContent.trim(),payload=dec(b64d(raw)),d=JSON.parse(payload);\nvar salt=SK.map(function(c,i){return String.fromCharCode(c-((i*7)%13)-3);}).join(\"\");\nvar h=sha256(salt+\"|\"+payload).slice(0,12).toUpperCase(),calc=h.slice(0,4)+\"-\"+h.slice(4,8)+\"-\"+h.slice(8,12);\nvar good=calc===CODE;\nvar ig=d.integrity||{};\nvar o=[];\no.push('<h1>'+esc(d.task.title)+'<\/h1><p class=\"small\">'+esc(d.task.course)+' · result file<\/p>');\no.push('<div class=\"ver '+(good?'ok':'bad')+'\">'+(good?'✓ Check code '+CODE+' matches: this result has not been changed.':'✗ Check code does not match: this result file was changed after it was made.')+'<\/div>');\no.push('<table><tr><th>Student<\/th><td><b>'+esc(d.student.name)+'<\/b><\/td><th>Group<\/th><td>'+esc(d.student.group)+'<\/td><\/tr>'+\n '<tr><th>Started<\/th><td>'+esc(new Date(d.started).toLocaleString())+'<\/td><th>Submitted<\/th><td>'+esc(new Date(d.finished).toLocaleString())+'<\/td><\/tr>'+\n '<tr><th>Time used<\/th><td>'+d.minutes+' min<\/td><th>How submitted<\/th><td>'+(ig.autoSubmitted?'automatically, when time ended':'by the student')+'<\/td><\/tr>'+\n '<tr><th>Left the page<\/th><td'+(ig.leaves&&ig.leaves.length?' class=\"flag\"':'')+'>'+(ig.leaves?ig.leaves.length:0)+' time(s), '+(ig.awaySeconds||0)+' s<\/td><th>Paste blocked<\/th><td'+(ig.pasteTries?' class=\"flag\"':'')+'>'+(ig.pasteTries||0)+'<\/td><\/tr><\/table>');\no.push('<h2>Student’s answers<\/h2><p class=\"small\">Check them with the answer key. The computer score is in the teacher’s Google table.<\/p>');\nvar A=d.answers,parts=[[0,8,'Part 1'],[8,18,'Part 2'],[18,23,'Part 3'],[23,30,'Part 4']];\no.push('<table>'+parts.map(function(p){var s=A.slice(p[0],p[1]);return '<tr><th rowspan=\"2\">'+p[2]+'<\/th>'+s.map(function(r){return '<th>'+r.n+'<\/th>';}).join('')+'<\/tr><tr>'+s.map(function(r){return '<td>'+esc(r.given||'—')+'<\/td>';}).join('')+'<\/tr>';}).join('')+'<\/table>');\no.push('<div class=\"tbox\"><b>Teacher<\/b><br>Correct answers: ______ / 30 &nbsp; × 0.5 = &nbsp; <b>______ / 15<\/b><\/div>');\no.push('<p class=\"small\" style=\"margin-top:18px\">Task '+esc(d.task.id)+' v'+esc(d.task.version)+' · check code '+esc(CODE)+'<\/p>');\ndocument.getElementById(\"out\").innerHTML=o.join(\"\");\nwindow.__verified=good;\n})();\n<\/script><\/body><\/html>\n";
+var SK = [81, 107, 122, 79, 90, 57, 88, 100, 52, 64, 56, 65, 63, 48, 119, 119, 46, 112, 67, 87, 125];
+var STORE = "nz-" + TASK.id + "-v" + TASK.version;
+var LET = "ABCDEFGH";
+
+function $(s,r){return (r||document).querySelector(s);}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function utf8(s){ if(window.TextEncoder) return new TextEncoder().encode(s); var b=unescape(encodeURIComponent(s)),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a; }
+function unutf8(a){ if(window.TextDecoder) return new TextDecoder().decode(a); var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return decodeURIComponent(escape(s)); }
+function b64e(bytes){var s="";for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s);}
+function b64d(str){var b=atob(str),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function sha256(msg){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var m=utf8(msg),l=m.length,n=((l+9+63)>>6)<<6,b=new Uint8Array(n);b.set(m);b[l]=0x80;
+  var bits=l*8;b[n-4]=(bits>>>24)&255;b[n-3]=(bits>>>16)&255;b[n-2]=(bits>>>8)&255;b[n-1]=bits&255;
+  b[n-8]=Math.floor(l/0x20000000)&255;
+  var W=new Array(64);
+  for(var o=0;o<n;o+=64){
+    for(var t=0;t<16;t++)W[t]=(b[o+4*t]<<24)|(b[o+4*t+1]<<16)|(b[o+4*t+2]<<8)|b[o+4*t+3];
+    for(t=16;t<64;t++){var x=W[t-15],y=W[t-2];var s0=((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3);var s1=((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10);W[t]=(W[t-16]+s0+W[t-7]+s1)|0;}
+    var a=H[0],c=H[1],d=H[2],e=H[3],f=H[4],g=H[5],h=H[6],k=H[7];
+    for(t=0;t<64;t++){var S1=((f>>>6)|(f<<26))^((f>>>11)|(f<<21))^((f>>>25)|(f<<7));var ch=(f&g)^(~f&h);var t1=(k+S1+ch+K[t]+W[t])|0;var S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));var mj=(a&c)^(a&d)^(c&d);var t2=(S0+mj)|0;k=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+k)|0;
+  }
+  var out="";for(var i=0;i<8;i++)out+=("00000000"+(H[i]>>>0).toString(16)).slice(-8);return out;
+}
+function salt(){return SK.map(function(c,i){return String.fromCharCode(c-((i*7)%13)-3);}).join("");}
+function codeFor(payload){var h=sha256(salt()+"|"+payload).slice(0,12).toUpperCase();return h.slice(0,4)+"-"+h.slice(4,8)+"-"+h.slice(8,12);}
+
+function getKey(){
+  var b=b64d(KEY),s=utf8(salt()),o=new Uint8Array(b.length);
+  for(var i=0;i<b.length;i++)o[i]=b[i]^s[i%s.length];
+  return JSON.parse(unutf8(o));
+}
+function norm(t){
+  return String(t||"").toLowerCase().replace(/[‘’`]/g,"'").replace(/[.,;:!?"“”()]/g," ").replace(/\s+/g," ").trim().replace(/^(a|an|the) /,"");
+}
+function blank(){var a=[];for(var i=0;i<N;i++)a.push("");return a;}
+var S={name:"",group:"",started:null,ans:blank(),leaves:[],away:null,pasteTries:0,finished:null,auto:false,result:null,sent:null};
+try{var old=JSON.parse(localStorage.getItem(STORE)||"null");if(old)for(var k in old)S[k]=old[k];}catch(e){}
+function saveNow(){try{localStorage.setItem(STORE,JSON.stringify(S));$("#saved").textContent="saved ✓";}catch(e){$("#saved").textContent="(not saved)";}}
+var saveT=null;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,300);}
+window.addEventListener("pagehide",saveNow);
+
+var fn=$("#f-name"),fg=$("#f-group");
+fn.value=S.name;fg.value=S.group;
+function ready(){return S.name.length>=3&&S.group.length>=1;}
+function fields(){
+  if(S.started)return;
+  S.name=fn.value.replace(/\s+/g," ").trim();S.group=fg.value.replace(/\s+/g," ").trim();
+  $("#startmsg").classList.toggle("hidden",ready());
+  $("#b-start").disabled=!ready();
+  $("#barwho").textContent=S.name?("· "+S.name+(S.group?" ("+S.group+")":"")):"";
+  save();
+}
+[fn,fg].forEach(function(x){x.addEventListener("input",fields);x.addEventListener("change",fields);});
+$("#b-start").addEventListener("click",function(){
+  if(S.started||!ready())return;
+  if(!confirm("Start the test now? The 50 minutes begin and you cannot change your name or group."))return;
+  S.started=new Date().toISOString();saveNow();lockFields();render();startWork();
+});
+function lockFields(){fn.readOnly=true;fg.disabled=true;$("#b-start").disabled=true;$("#b-start").textContent="Started";$("#startmsg").classList.add("hidden");$("#barwho").textContent="· "+S.name+" ("+S.group+")";}
+
+function mcq(n,ctx,q,opts){
+  return '<div class="qrow mcq"><span class="qn">'+n+'</span><span class="qt">'+esc(ctx)+(q?'<span class="qq">'+esc(q)+'</span>':'')+'</span><div class="opts col">'+
+    opts.map(function(o,j){var L="ABC"[j];return '<button type="button" class="opt" data-q="'+(n-1)+'" data-v="'+L+'"><b>'+L+'</b> '+esc(o)+'</button>';}).join("")+'</div></div>';
+}
+function render(){
+  $("#i1").textContent=Q.p1.instr;$("#i2").textContent=Q.p2.instr;$("#i3").textContent=Q.p3.instr;$("#i4").textContent=Q.p4.instr;$("#t2").textContent=Q.p2.title;
+  $("#q1").innerHTML=Q.p1.items.map(function(it,i){return mcq(i+1,it[0],it[1],it[2]);}).join("");
+  $("#q2").innerHTML=Q.p2.items.map(function(it,i){
+    return '<div class="qrow"><span class="qn">'+(i+9)+'</span><span class="qt">'+esc(it[0])+' <input class="fld" data-q="'+(i+8)+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" aria-label="Answer '+(i+9)+'"> '+esc(it[1])+'</span></div>';
+  }).join("");
+  $("#l3").innerHTML=Q.p3.opts.map(function(o,j){return '<li><b>'+LET[j]+'</b>'+esc(o)+'</li>';}).join("");
+  var opt='<option value="">—</option>'+LET.split("").map(function(L){return '<option value="'+L+'">'+L+'</option>';}).join("");
+  $("#q3").innerHTML=[0,1,2,3,4].map(function(i){return '<div class="qrow"><span class="qn">'+(i+19)+'</span><span class="qt">Speaker '+(i+1)+'</span><select class="fld" data-q="'+(i+18)+'">'+opt+'</select></div>';}).join("");
+  $("#q4").innerHTML=Q.p4.items.map(function(it,i){return mcq(i+24,it[0],"",it[1]);}).join("");
+  $("#test").classList.remove("hidden");
+  fillAnswers();
+}
+function fillAnswers(){
+  document.querySelectorAll("#test select[data-q],#test input[data-q]").forEach(function(el){el.value=S.ans[+el.getAttribute("data-q")]||"";});
+  document.querySelectorAll("#test .opt").forEach(function(b){b.classList.toggle("on",S.ans[+b.getAttribute("data-q")]===b.getAttribute("data-v"));});
+}
+document.addEventListener("change",function(ev){var el=ev.target;if(S.finished||!el.closest||!el.closest("#test")||!el.hasAttribute("data-q"))return;S.ans[+el.getAttribute("data-q")]=el.value;save();});
+document.addEventListener("input",function(ev){var el=ev.target;if(S.finished||!el.closest||!el.closest("#q2")||!el.hasAttribute("data-q"))return;S.ans[+el.getAttribute("data-q")]=el.value;save();});
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest("#test .opt");if(!b||S.finished)return;
+  S.ans[+b.getAttribute("data-q")]=b.getAttribute("data-v");fillAnswers();save();
+});
+function startWork(){if(S.finished)return;$("#b-finish").disabled=false;location.hash="#test";tick();}
+
+var timer=null;
+function left(){return MINUTES*60-Math.floor((Date.now()-new Date(S.started).getTime())/1000);}
+function tick(){
+  clearTimeout(timer);
+  if(!S.started||S.finished)return;
+  var s=Math.max(0,left()),c=$("#clock");
+  c.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  c.classList.toggle("low",s<=300);
+  if(s<=0){finish(true);return;}
+  timer=setTimeout(tick,1000);
+}
+
+function block(ev){
+  if(S.finished)return;
+  var t=ev.target;if(!(t.closest&&t.closest("#q2")))return;
+  ev.preventDefault();S.pasteTries++;save();showLeave();alert("Pasting is not allowed.");
+}
+document.addEventListener("paste",block,true);document.addEventListener("drop",block,true);
+
+function goAway(){if(!S.started||S.finished||S.away)return;S.away=Date.now();saveNow();}
+function comeBack(){
+  if(!S.away)return;
+  var secs=Math.round((Date.now()-S.away)/1000);S.away=null;
+  if(secs>=2)S.leaves.push({at:new Date().toISOString(),secs:secs});
+  saveNow();showLeave();
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)goAway();else comeBack();});
+window.addEventListener("blur",goAway);window.addEventListener("focus",comeBack);
+function awaySecs(){return S.leaves.reduce(function(a,b){return a+b.secs;},0);}
+function showLeave(){
+  var m=$("#leavemsg"),n=S.leaves.length;
+  if(!n&&!S.pasteTries){m.classList.add("hidden");return;}
+  var t=[];
+  if(n)t.push("You left this page "+n+" time"+(n>1?"s":"")+" ("+awaySecs()+" seconds in total).");
+  if(S.pasteTries)t.push("Paste was blocked "+S.pasteTries+" time"+(S.pasteTries>1?"s":"")+".");
+  t.push("Your teacher will see this.");
+  m.textContent=t.join(" ");m.classList.remove("hidden");
+}
+function log(){
+  var p=[];
+  p.push("Left the page: "+S.leaves.length+" time(s), "+awaySecs()+" s in total"+(S.leaves.length?" ["+S.leaves.map(function(l){return new Date(l.at).toLocaleTimeString()+" "+l.secs+"s";}).join("; ")+"]":""));
+  p.push("Paste blocked: "+S.pasteTries);
+  p.push("Submitted "+(S.auto?"automatically when time ended":"by the student"));
+  return p.join(" · ");
+}
+
+function mark(){
+  var key=getKey(),rows=[],score=0;
+  for(var i=0;i<N;i++){
+    var a=S.ans[i]||"",k=key[i],ok;
+    if(Array.isArray(k)){var n=norm(a);ok=!!n&&k.some(function(x){return norm(x)===n;});}
+    else ok=a===k;
+    if(ok)score++;
+    rows.push({n:i+1,given:a,ok:ok});
+  }
+  function part(n,a,b){var s=0;for(var j=a;j<b;j++)if(rows[j].ok)s++;return {n:n,score:s,max:b-a};}
+  return {score:score,rows:rows,parts:[part("Part 1",0,8),part("Part 2",8,18),part("Part 3",18,23),part("Part 4",23,30)]};
+}
+function pts(x){return String(x/2).replace(".",",");}
+function buildData(m){
+  var now=new Date();
+  return {app:"ona-nazorat",task:{id:TASK.id,version:TASK.version,title:TASK.title,course:TASK.course},
+    student:{name:S.name,group:S.group},attempt:1,started:S.started,finished:now.toISOString(),
+    minutes:Math.round((now-new Date(S.started))/60000),
+    auto:{score:m.score,max:N,out50:""},parts:m.parts,
+    writing:[{label:"Points out of 15",text:pts(m.score)+" / 15",words:0},
+             {label:"Answers",text:m.rows.map(function(r){return r.n+") "+(r.given||"—");}).join("; "),words:0},
+             {label:"Integrity log",text:log(),words:0}],
+    answers:m.rows.map(function(r){return {n:r.n,given:r.given};}),points15:m.score/2,
+    integrity:{leaves:S.leaves,awaySeconds:awaySecs(),pasteTries:S.pasteTries,autoSubmitted:S.auto},
+    device:navigator.userAgent.slice(0,120)};
+}
+function fileName(){var b=(S.name+"_"+S.group).replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");return TASK.fileId+"_"+(b||"student")+"_result.html";}
+function resultHtml(payload,code){
+  var v={PAYLOAD:b64e(utf8(payload)),CODE:code,SALT:JSON.stringify(SK),TITLE:esc(TASK.fileId+" result: "+S.name),SHA:sha256.toString()};
+  return RT.replace(/%%(PAYLOAD|CODE|SALT|TITLE|SHA)%%/g,function(m,k){return v[k];});
+}
+function download(name,html){
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){a.remove();},500);
+  $("#finmsg").innerHTML='Your answers were submitted. Your result file <b>'+esc(name)+'</b> is downloading. If nothing happened, <a href="'+url+'" target="_blank" rel="noopener">open it here</a> and save the page.';
+}
+function send(){
+  if(!RESULTS_URL||!S.result)return;
+  var body=JSON.stringify({token:RESULTS_TOKEN,payload:S.result.payload,code:S.result.code}),m=$("#finmsg");
+  try{
+    fetch(RESULTS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body})
+      .then(function(){S.sent=new Date().toISOString();saveNow();$("#b-send").classList.add("hidden");m.insertAdjacentHTML("beforeend",'<br><span class="ok">Your answers were also sent to your teacher\'s table.</span>');})
+      .catch(function(){m.insertAdjacentHTML("beforeend",'<br><span class="red">Sending did not work (no internet?). Press “Send to my teacher again” later, or give your teacher the result file.</span>');$("#b-send").classList.remove("hidden");});
+  }catch(e){$("#b-send").classList.remove("hidden");}
+}
+function finish(auto){
+  if(S.finished||!S.started)return;
+  if(!auto){
+    var empty=S.ans.filter(function(a){return !a;}).length;
+    if(!confirm("Submit your answers now? You cannot change them after this."+(empty?"\n\nYou have not answered "+empty+" question"+(empty>1?"s":"")+".":"")))return;
+  }
+  S.auto=!!auto;
+  var m=mark(),data=buildData(m),payload=JSON.stringify(data),code=codeFor(payload);
+  S.finished=data.finished;S.result={payload:payload,code:code,name:fileName()};saveNow();
+  if(auto)alert("Time is up. Your answers have been submitted.");
+  download(S.result.name,resultHtml(payload,code));
+  afterFinish();send();
+}
+$("#b-finish").addEventListener("click",function(){finish(false);});
+$("#b-again").addEventListener("click",function(){if(S.result)download(S.result.name,resultHtml(S.result.payload,S.result.code));});
+$("#b-send").addEventListener("click",send);
+function afterFinish(){
+  clearTimeout(timer);$("#b-finish").disabled=true;$("#b-finish").textContent="Submitted";
+  $("#test").classList.add("locked");document.querySelectorAll("#test .opt").forEach(function(b){b.disabled=true;});
+  document.querySelectorAll("#test select,#test input").forEach(function(el){el.disabled=true;});
+  $("#b-again").classList.remove("hidden");if(RESULTS_URL&&!S.sent)$("#b-send").classList.remove("hidden");
+  $("#clock").textContent="done";
+  if(!$("#finmsg").innerHTML)$("#finmsg").innerHTML='<span class="ok"><b>Submitted</b> on '+esc(new Date(S.finished).toLocaleString())+'. Check code: <b>'+esc(S.result.code)+'</b>. Your teacher will tell you your result.</span>';
+}
+
+showLeave();
+if(S.started){lockFields();render();if(S.away)comeBack();}
+if(S.finished)afterFinish();
+else if(S.started){if(left()<=0)finish(true);else startWork();}
+else fields();
+if(!RESULTS_URL)$("#b-send").remove();
+window.__test={S:function(){return S;},codeFor:codeFor,finish:finish,norm:norm};
+})();
+</script>
+</body>
+</html>
